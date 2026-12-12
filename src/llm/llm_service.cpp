@@ -4,7 +4,7 @@ namespace beast = boost::beast;
 namespace http = beast::http;
 
 namespace Nixi {
-    LargeLanguageModelService::LargeLanguageModelService(const std::string& model) : model_(model), context_(), work_(net::make_work_guard(context_)) {}
+    LargeLanguageModelService::LargeLanguageModelService(std::string model) : model_(std::move(model)), context_(), work_(net::make_work_guard(context_)) {}
 
     LargeLanguageModelService::~LargeLanguageModelService() {
         stop();
@@ -60,6 +60,7 @@ namespace Nixi {
             body["temperature"] = temperature;
             body["top_k"] = top_k;
             body["max_tokens"] = max_tokens;
+            body["reasoning_effort"] = "none";
             body["stream"] = true;
 
             http::request<http::string_body> req{
@@ -169,7 +170,9 @@ namespace Nixi {
 
                     auto token = parse_line(std::move(line));
 
-                    stream->put(token.value_or(""));
+                    if (token) {
+                        stream->put(std::move(*token));
+                    }
 
                     if (finished) {
                         break;

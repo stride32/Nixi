@@ -3,6 +3,7 @@
 #include <memory>
 
 #include <llm/llm_service.hpp>
+#include <context/context_service.hpp>
 #include <orchestrator/orchestrator.hpp>
 
 #include <boost/asio/awaitable.hpp>
@@ -25,7 +26,8 @@ namespace Nixi {
     private:
         bool running_ = false;
 
-        std::shared_ptr<Orchestrator> orchestrator_;
-        std::shared_ptr<LargeLanguageModelService> llm_service_;
+        std::unique_ptr<Orchestrator> orchestrator_;
+        std::unique_ptr<ContextService> context_service_;
+        std::unique_ptr<LargeLanguageModelService> llm_service_;
     };
 }

@@ -16,7 +16,7 @@ namespace Nixi {
 
     class LargeLanguageModelService : public Service {
     public:
-        LargeLanguageModelService(const std::string& model);
+        LargeLanguageModelService(std::string model);
         ~LargeLanguageModelService() override;
 
         void start() override;
@@ -29,7 +29,7 @@ namespace Nixi {
     private:
         awaitable<void> requestThread(TokenQueue stream, std::vector<RawMessage> messages, float temperature, int top_k, int max_tokens, int max_reasoning_tokens);
 
-        const std::string& model_;
+        std::string model_;
 
         net::io_context context_;
         net::executor_work_guard<net::io_context::executor_type> work_;
