@@ -5,7 +5,7 @@
 namespace Nixi {
     class Service {
     public:
-        virtual ~Service() = 0;
+        virtual ~Service() = default;
 
         virtual void start() = 0;
         virtual void stop() = 0;
